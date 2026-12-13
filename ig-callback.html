@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Instagram sign-in – Studio Publisher</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 20px;color:#0F3D3E}
+textarea{width:100%;font:14px ui-monospace,monospace;padding:8px;box-sizing:border-box}button{font:inherit;padding:6px 14px}</style></head>
+<body>
+<h1>Instagram sign-in</h1>
+<p id="msg">Nothing to show: this page is only reached from an Instagram sign-in started by Studio Publisher.</p>
+<textarea id="out" rows="5" readonly hidden></textarea>
+<p><button id="copy" hidden>Copy</button></p>
+<p>This page sends nothing anywhere: the code stays in this tab until you paste it into the terminal. <a href="privacy.html">Privacy policy</a></p>
+<script>
+  // Shows this page's own address (code and state, without the "#_" Instagram adds) for scripts/ig-auth.mjs to read.
+  const q = new URLSearchParams(location.search), out = document.getElementById("out"), msg = document.getElementById("msg"), copy = document.getElementById("copy");
+  if (q.get("error")) msg.textContent = "Sign-in refused: " + (q.get("error_description") || q.get("error")) + ". Run the sign-in again.";
+  else if (q.get("code")) {
+    msg.textContent = "Signed in. Copy the text below and paste it into the terminal where ig-auth is waiting. It works once, within an hour.";
+    out.value = location.origin + location.pathname + location.search;
+    out.hidden = copy.hidden = false;
+    copy.onclick = () => { navigator.clipboard.writeText(out.value); copy.textContent = "Copied"; };
+    history.replaceState(null, "", location.pathname); // keep the code out of the browser history
+  }
+</script>
+</body></html>
